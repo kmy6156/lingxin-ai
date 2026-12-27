@@ -20,12 +20,12 @@ data/chroma-snapshots/
 !data/voice-eval-report.json
 target/
 
-# Large Local Model Weights (keep Modelfile tracked)
-models/**/*.gguf
-models/**/*.bin
-models/**/*.safetensors
+# Local Model Weights & Private Notes
+models/
+docs/
 
 # OS & Editor Metadata
 .DS_Store
 Thumbs.db
 .idea/
+.vscode/

@@ -55,7 +55,7 @@ LangGraph 有界多智能体循环 (max_steps = 8)
 | **附和防误打断 & 记忆截断** | 50 条倾诉插话集 + 20 轮打断压测 | 已播字数对齐 + 5 轮高危打断验证 | **截断一致率与预警保留率 `100%`** |
 
 ### 2. RAG 检索评测 (`python -m app.rag_eval.runner`)
-内置校园心理支持评测集（`app/rag_eval/mindbridge-rag-eval.json`），支持离线自动化计算 `Recall@K`、`Precision@K`、`MRR`、`NDCG@K` 与 `HitRate`。
+内置校园心理支持评测集（`app/rag_eval/lingxin-rag-eval.json`），支持离线自动化计算 `Recall@K`、`Precision@K`、`MRR`、`NDCG@K` 与 `HitRate`。
 
 ---
 
@@ -66,7 +66,6 @@ LangGraph 有界多智能体循环 (max_steps = 8)
 │   ├── agents/          # LangGraph 6-Agent 有界编排、运行时护栏与自研兜底 Runtime
 │   ├── api/             # FastAPI RESTful / SSE 流式与 WebSocket 全双工语音路由
 │   ├── core/            # 配置管理、数据库连接池、安全鉴权与启动知识同步
-│   ├── harness/         # 工程化端到端自检套件
 │   ├── knowledge/       # 内置 11 类高校心理支持与危机干预知识库文档
 │   ├── mcp_tools/       # MCP 工具服务端（风险台账、个案创建、辅导员预警）
 │   ├── models/          # SQLAlchemy ORM 数据实体（会话、报告、队列、死信、审计）
@@ -75,8 +74,7 @@ LangGraph 有界多智能体循环 (max_steps = 8)
 │   ├── schemas/         # Pydantic 数据传输契约
 │   ├── services/        # 模型接入、全双工语音状态机、混合检索、脱敏、记忆压缩与队列
 │   └── static/          # 学生端（含 WebRTC 全双工语音面板）与管理员后台原生前端
-├── models/              # Ollama 本地微调 Qwen2.5-7B GGUF 模型 Modelfile 定义
-├── scripts/             # 一键开发启动与微调模型注册脚本
+├── scripts/             # 本地开发与一键演示启动脚本
 ├── skills/              # 按心理场景动态挂载的标准化 SKILL.md 库
 └── tests/               # 隐私脱敏、记忆压缩、工具治理、Skill 与全双工语音单元测试
 ```
@@ -92,7 +90,7 @@ pip install -r requirements.txt
 .\scripts\run-voice-demo.ps1
 ```
 
-### 方式二：Docker Compose 完整启动（MySQL 8.0 + Redis 7.2 + 本地 Ollama 微调模型）
+### 方式二：Docker Compose 完整启动（MySQL 8.0 + Redis 7.2 + Ollama / OpenAI 兼容模型）
 
 ```bash
 cp .env.example .env
