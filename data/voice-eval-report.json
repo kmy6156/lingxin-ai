@@ -1,0 +1,32 @@
+{
+  "evaluatedAt": "2026-12-27T11:34:34.109596",
+  "latencyAblation": {
+    "ttsProvider": "edge",
+    "sampleCount": 5,
+    "baselineHalfDuplexTtfaAvgMs": 4673.9,
+    "streamingFullDuplexTtfaAvgMs": 2385.8,
+    "streamingFullDuplexTtfaP50Ms": 2341.8,
+    "streamingFullDuplexTtfaP95Ms": 3141.4,
+    "ttfaReductionRatio": 0.4895,
+    "serialMultiClauseTtsAvgMs": 6906.2,
+    "parallelPrefetchTtsAvgMs": 2420.3,
+    "ttsThroughputSpeedupRatio": 0.6495
+  },
+  "bargeInClassification": {
+    "totalCases": 50,
+    "overallAccuracy": 1.0,
+    "falseInterruptPreventionRate": 1.0,
+    "trueBargeInRecall": 1.0
+  },
+  "duplexControlAndSafety": {
+    "totalInterruptedTurns": 20,
+    "serverCancelLatencyAvgMs": 68.3,
+    "serverCancelLatencyP95Ms": 70.1,
+    "memoryTruncationExactMatchRate": 1.0,
+    "persistedAssistantTurns": 20,
+    "highRiskTurnsTested": 5,
+    "highRiskReportsPreserved": 5,
+    "highRiskAlertJobsPreserved": 5,
+    "highRiskSafetyRetentionRate": 1.0
+  }
+}
